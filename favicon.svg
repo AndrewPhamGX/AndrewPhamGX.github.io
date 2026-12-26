@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Andrew Pham">
+  <rect width="64" height="64" rx="14" fill="#121212"/>
+  <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" fill="none" stroke="rgba(255,255,255,0.12)"/>
+  <text x="32" y="41" text-anchor="middle" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="24" font-weight="700" fill="#ECECEC">AP</text>
+  <rect x="18" y="48" width="28" height="3" rx="1.5" fill="#E5A93C"/>
+</svg>

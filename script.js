@@ -1,100 +1,165 @@
-/*Scroll Animation 
-----------------------------*/
-document.addEventListener("DOMContentLoaded", function() {
+(function () {
+  const reduceQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const rows = Array.from(document.querySelectorAll(".row"));
 
-    //Get all resume section
-    const section = document.querySelectorAll('.resume-section, .work-item, .education-item, .involvement-item, .project-item')
+  function panelOf(row) {
+    return row.querySelector(".row-panel");
+  }
 
-    //Detects when an element appears on the screen
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
+  function buttonOf(row) {
+    return row.querySelector(".row-toggle");
+  }
 
-            if(entry.isIntersecting){
-                entry.target.classList.add('animate-in');
-            }else{
-                entry.target.classList.remove('animate-in');
-            }
-        });
-    }, {
-        threshold: 0.1, //Triggers when the element is 10% visible
-        //
-        rootMargin: '0px 0px -50px 0px' //Starts the animation 50px before the element appears
-    });
-    //Observes all sections
-    section.forEach(section => {
-        observer.observe(section);
-    });
-});
-
-/*Typing Animation Homepage
-----------------------------*/
-document.addEventListener('DOMContentLoaded', function() {
-
-const nameType = document.querySelector('.home h1')
-const titleType = document.querySelector('.home h2')
-
-//Checks if the type exit. Only runs on the homepage.
-if(!nameType || !titleType) return;
-
-//Saves the full text and clears it
-const fullName = nameType.textContent; 
-const fullTitle = titleType.textContent;
-
-nameType.textContent = ""; //Clear name
-titleType.textContent = ""; //Clear title
-
-//Add cursor styling to name
-function addCursor(element){
-    element.style.borderRight = '3px solid #232C33';
-    element.style.paddingRight = '5px';
-}
-
-function removeCursor(element){
-    element.style.borderRight = 'none';
-}
-
-//This is a function to type out the text character by character
-function typeText(element, text, speed, callback){
-let charIndex = 0;
-
-function typeNextChar(){
-    if(charIndex < text.length){
-    //Add the next character
-    element.textContent += text.charAt(charIndex);
-    charIndex++;
-    
-    //Continue typing after a delay
-    setTimeout(typeNextChar, speed);
+  function setExpanded(row, expanded) {
+    const button = buttonOf(row);
+    const panel = panelOf(row);
+    button.setAttribute("aria-expanded", expanded ? "true" : "false");
+    row.classList.toggle("is-open", expanded);
+    panel.setAttribute("aria-hidden", expanded ? "false" : "true");
+    if (expanded) {
+      panel.removeAttribute("inert");
     } else {
-        //Finshed typing, waits for a moment and run callback (next animation)
-        if(callback){
-            setTimeout(callback, 300)
-        }
+      panel.setAttribute("inert", "");
     }
-}
-typeNextChar(); //Start typing
-}
+  }
 
-function startAnimation(){
-    //Type the name
-    addCursor(nameType);
+  function collapseInstant(row) {
+    const panel = panelOf(row);
+    setExpanded(row, false);
+    panel.style.height = "0px";
+    panel.style.opacity = "0";
+  }
 
-    typeText(nameType, fullName, 125, function() {
-        //Name is done typign!
-        removeCursor(nameType); //Remove the cursor
+  function expandInstant(row) {
+    const panel = panelOf(row);
+    setExpanded(row, true);
+    panel.style.height = "auto";
+    panel.style.opacity = "1";
+  }
 
-        //Start typing the title
-        addCursor(titleType);
+  function refreshScroll() {
+    if (window.ScrollTrigger) {
+      window.ScrollTrigger.refresh();
+    }
+  }
 
-        typeText(titleType, fullTitle, 80, function() {
-            //Title is done typing!
-            //Remove cursor after a short delay
-            setTimeout(() => {
-                removeCursor(titleType);
-            }, 500);
-        });
+  rows.forEach(collapseInstant);
+
+  function toggleRow(row, animate) {
+    const panel = panelOf(row);
+    const open = buttonOf(row).getAttribute("aria-expanded") === "true";
+    const gsapReady = typeof window.gsap !== "undefined";
+    const useMotion = animate && gsapReady && !reduceQuery.matches;
+
+    if (!useMotion) {
+      if (open) {
+        collapseInstant(row);
+      } else {
+        expandInstant(row);
+      }
+      refreshScroll();
+      return;
+    }
+
+    window.gsap.killTweensOf(panel);
+
+    if (open) {
+      setExpanded(row, false);
+      window.gsap.to(panel, {
+        height: 0,
+        opacity: 0,
+        duration: 0.32,
+        ease: "power2.inOut",
+        onComplete: refreshScroll,
+      });
+      return;
+    }
+
+    setExpanded(row, true);
+    window.gsap.set(panel, { height: "auto", opacity: 1 });
+    const target = panel.offsetHeight;
+    window.gsap.fromTo(
+      panel,
+      { height: 0, opacity: 0 },
+      {
+        height: target,
+        opacity: 1,
+        duration: 0.38,
+        ease: "power2.out",
+        onComplete: function () {
+          panel.style.height = "auto";
+          refreshScroll();
+        },
+      }
+    );
+  }
+
+  rows.forEach(function (row) {
+    buttonOf(row).addEventListener("click", function () {
+      toggleRow(row, true);
     });
-}
-//Start animation when the page loads
-setTimeout(startAnimation, 500);
-});
+  });
+
+  function showAllImmediately() {
+    document.querySelectorAll(".reveal, .hero-photo, .hero-copy, .hero-about").forEach(function (el) {
+      el.style.opacity = "1";
+      el.style.transform = "none";
+      el.style.visibility = "visible";
+    });
+  }
+
+  if (typeof window.gsap === "undefined") {
+    showAllImmediately();
+    return;
+  }
+
+  const gsap = window.gsap;
+  if (window.ScrollTrigger) {
+    gsap.registerPlugin(window.ScrollTrigger);
+  }
+
+  const mm = gsap.matchMedia();
+
+  mm.add(
+    {
+      reduceMotion: "(prefers-reduced-motion: reduce)",
+      motionOk: "(prefers-reduced-motion: no-preference)",
+    },
+    function (context) {
+      const reduceMotion = context.conditions.reduceMotion;
+
+      if (reduceMotion) {
+        gsap.set(".reveal, .hero-photo, .hero-copy, .hero-about", {
+          autoAlpha: 1,
+          y: 0,
+          clearProps: "transform",
+        });
+        showAllImmediately();
+        return;
+      }
+
+      const hero = gsap.timeline({ defaults: { ease: "power2.out" } });
+      hero.from(".hero-photo", { autoAlpha: 0, y: 12, duration: 0.45 });
+      hero.from(".hero-copy", { autoAlpha: 0, y: 14, duration: 0.45 }, "-=0.28");
+      hero.from(".hero-about", { autoAlpha: 0, y: 12, duration: 0.4 }, "-=0.22");
+
+      if (window.ScrollTrigger) {
+        gsap.utils.toArray(".reveal").forEach(function (section) {
+          gsap.from(section, {
+            autoAlpha: 0,
+            y: 18,
+            duration: 0.5,
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: section,
+              start: "top 88%",
+              once: true,
+            },
+          });
+        });
+      } else {
+        gsap.set(".reveal", { autoAlpha: 1, y: 0 });
+      }
+    }
+  );
+})();
