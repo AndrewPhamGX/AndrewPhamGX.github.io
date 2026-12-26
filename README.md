@@ -1,13 +1,11 @@
-# Personal Portfolio Website
+# Personal Portfolio Website.
 
-Showcasing my background, skills, and projects in software engineering.
+Showcasing my background, skills, and projects in software engineering
 
-Live Site: https://andrewphamgx.github.io
+🔗 Live Site: https://andrewphamgx.github.io
 
-## Stack
+## 💻 Languages & Tools Used
 - HTML
 - CSS
-- JavaScript
-- GitHub Pages
-
-`resume.html` redirects to the single-page site so existing resume links keep working.
+- Javascript
+- Git & GitHub Pages
