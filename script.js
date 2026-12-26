@@ -1,100 +1,138 @@
-/*Scroll Animation 
-----------------------------*/
-document.addEventListener("DOMContentLoaded", function() {
+(function () {
+  const THEME_KEY = "theme";
+  const navLinks = Array.from(document.querySelectorAll("[data-nav]"));
+  const sections = ["about", "experience", "projects", "involvement", "skills"]
+    .map((id) => document.getElementById(id))
+    .filter(Boolean);
 
-    //Get all resume section
-    const section = document.querySelectorAll('.resume-section, .work-item, .education-item, .involvement-item, .project-item')
+  function currentTheme() {
+    return document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
+  }
 
-    //Detects when an element appears on the screen
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-
-            if(entry.isIntersecting){
-                entry.target.classList.add('animate-in');
-            }else{
-                entry.target.classList.remove('animate-in');
-            }
-        });
-    }, {
-        threshold: 0.1, //Triggers when the element is 10% visible
-        //
-        rootMargin: '0px 0px -50px 0px' //Starts the animation 50px before the element appears
-    });
-    //Observes all sections
-    section.forEach(section => {
-        observer.observe(section);
-    });
-});
-
-/*Typing Animation Homepage
-----------------------------*/
-document.addEventListener('DOMContentLoaded', function() {
-
-const nameType = document.querySelector('.home h1')
-const titleType = document.querySelector('.home h2')
-
-//Checks if the type exit. Only runs on the homepage.
-if(!nameType || !titleType) return;
-
-//Saves the full text and clears it
-const fullName = nameType.textContent; 
-const fullTitle = titleType.textContent;
-
-nameType.textContent = ""; //Clear name
-titleType.textContent = ""; //Clear title
-
-//Add cursor styling to name
-function addCursor(element){
-    element.style.borderRight = '3px solid #232C33';
-    element.style.paddingRight = '5px';
-}
-
-function removeCursor(element){
-    element.style.borderRight = 'none';
-}
-
-//This is a function to type out the text character by character
-function typeText(element, text, speed, callback){
-let charIndex = 0;
-
-function typeNextChar(){
-    if(charIndex < text.length){
-    //Add the next character
-    element.textContent += text.charAt(charIndex);
-    charIndex++;
-    
-    //Continue typing after a delay
-    setTimeout(typeNextChar, speed);
-    } else {
-        //Finshed typing, waits for a moment and run callback (next animation)
-        if(callback){
-            setTimeout(callback, 300)
-        }
+  function applyTheme(theme) {
+    document.documentElement.setAttribute("data-theme", theme);
+    try {
+      localStorage.setItem(THEME_KEY, theme);
+    } catch (e) {
+      /* Ignore storage failures so the toggle still works for this visit. */
     }
-}
-typeNextChar(); //Start typing
-}
-
-function startAnimation(){
-    //Type the name
-    addCursor(nameType);
-
-    typeText(nameType, fullName, 125, function() {
-        //Name is done typign!
-        removeCursor(nameType); //Remove the cursor
-
-        //Start typing the title
-        addCursor(titleType);
-
-        typeText(titleType, fullTitle, 80, function() {
-            //Title is done typing!
-            //Remove cursor after a short delay
-            setTimeout(() => {
-                removeCursor(titleType);
-            }, 500);
-        });
+    document.querySelectorAll("[data-theme-toggle]").forEach((button) => {
+      button.setAttribute("aria-label", theme === "dark" ? "Switch to light theme" : "Switch to dark theme");
     });
-}
-//Start animation when the page loads
-setTimeout(startAnimation, 500);
-});
+  }
+
+  applyTheme(currentTheme());
+
+  document.querySelectorAll("[data-theme-toggle]").forEach((button) => {
+    button.addEventListener("click", function () {
+      applyTheme(currentTheme() === "dark" ? "light" : "dark");
+    });
+  });
+
+  function setActiveNav(id) {
+    navLinks.forEach((link) => {
+      const isActive = link.getAttribute("data-nav") === id;
+      link.classList.toggle("is-active", isActive);
+      if (isActive) {
+        link.setAttribute("aria-current", "true");
+        const mobileNav = link.closest(".mobile-nav");
+        if (mobileNav) {
+          const left = link.offsetLeft - (mobileNav.clientWidth - link.clientWidth) / 2;
+          mobileNav.scrollTo({ left: Math.max(0, left), behavior: "smooth" });
+        }
+      } else {
+        link.removeAttribute("aria-current");
+      }
+    });
+  }
+
+  navLinks.forEach((link) => {
+    link.addEventListener("click", function (event) {
+      const id = link.getAttribute("data-nav");
+      const target = document.getElementById(id);
+      if (!target) return;
+      event.preventDefault();
+      const offset = window.matchMedia("(max-width: 1023px)").matches ? 72 : 24;
+      const top = target.getBoundingClientRect().top + window.scrollY - offset;
+      window.scrollTo({
+        top,
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+      });
+      history.replaceState(null, "", "#" + id);
+      setActiveNav(id);
+    });
+  });
+
+  function initScrollSpyFallback() {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (visible && visible.target.id) {
+          setActiveNav(visible.target.id);
+        }
+      },
+      { rootMargin: "-35% 0px -50% 0px", threshold: [0.15, 0.4, 0.7] }
+    );
+    sections.forEach((section) => observer.observe(section));
+  }
+
+  if (!window.gsap || !window.ScrollTrigger) {
+    initScrollSpyFallback();
+    setActiveNav("about");
+    return;
+  }
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const mm = gsap.matchMedia();
+
+  mm.add(
+    {
+      reduceMotion: "(prefers-reduced-motion: reduce)",
+      allowMotion: "(prefers-reduced-motion: no-preference)",
+    },
+    function (context) {
+      const { reduceMotion } = context.conditions;
+
+      sections.forEach((section) => {
+        ScrollTrigger.create({
+          trigger: section,
+          start: "top 40%",
+          end: "bottom 40%",
+          onToggle: function (self) {
+            if (self.isActive) setActiveNav(section.id);
+          },
+        });
+      });
+
+      if (reduceMotion) {
+        setActiveNav("about");
+        return;
+      }
+
+      gsap.from(".hero-animate", {
+        duration: 0.45,
+        y: 16,
+        stagger: 0.06,
+        ease: "power3.out",
+      });
+
+      gsap.utils.toArray(".reveal").forEach((element) => {
+        gsap.from(element, {
+          y: 20,
+          duration: 0.45,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: element,
+            start: "top 88%",
+            once: true,
+          },
+        });
+      });
+    }
+  );
+
+  setActiveNav("about");
+})();
