@@ -72,7 +72,9 @@ a:hover {
 .content-wrapper {
     margin: 0 auto;
     padding: 30px;
+    width: min(100%, 900px);
     max-width: 900px;
+    min-width: 0;
 }
 .rocket{
     margin-left: 2.5px;
@@ -188,7 +190,8 @@ transform: translateX(5px);
  }
 
  .home .content-wrapper {
-    flex: 1 0 auto;
+    flex: 1 1 auto;
+    min-width: 0;
  }
  .content-bg {
     background: rgb(255 255 255 / 0.9);
@@ -206,9 +209,21 @@ transform: translateX(5px);
     border-radius: 50%;
     width: 200px;
     height: 200px;
+    max-width: 100%;
     object-fit: cover;
     border: 4px solid #90D5FF;
     box-shadow: 0px 0px 120px rgba(144, 213, 255, .7);
+}
+
+#about,
+#profile,
+#education,
+#experience,
+#projects,
+#involvement,
+#coursework,
+#skills {
+    scroll-margin-top: 96px;
 }
 
  @media screen and (max-width:650px){
@@ -228,6 +243,16 @@ transform: translateX(5px);
         min-height: auto;
         padding: 24px 0 36px;
         align-items: flex-start;
+    }
+    #about,
+    #profile,
+    #education,
+    #experience,
+    #projects,
+    #involvement,
+    #coursework,
+    #skills {
+        scroll-margin-top: 168px;
     }
 }
     
@@ -458,6 +483,7 @@ footer {
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;
+        scroll-padding-top: 168px;
     }
     .hero h1, .hero h2,
     .content-bg,
