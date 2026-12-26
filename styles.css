@@ -182,8 +182,12 @@ transform: translateX(5px);
  }
 
  .hero {
-    background: url(images/bear.png) no-repeat center 10%;
+    background-color: transparent;
+    background-image: url(images/bear.png);
+    background-repeat: no-repeat;
+    background-position: center 10%;
     background-size: cover;
+    background-attachment: scroll;
     min-height: calc(100vh - 72px);
     display: flex;
     align-items: center;

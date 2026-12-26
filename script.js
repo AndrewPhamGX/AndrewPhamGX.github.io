@@ -184,17 +184,6 @@
                     delay: 1.2
                 });
 
-                gsap.to(".hero", {
-                    backgroundPosition: "center 28%",
-                    ease: "none",
-                    scrollTrigger: {
-                        trigger: ".hero",
-                        start: "top top",
-                        end: "bottom top",
-                        scrub: 0.6
-                    }
-                });
-
                 gsap.to(".hero .content-wrapper", {
                     y: 28,
                     ease: "none",
