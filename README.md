@@ -10,4 +10,4 @@ Live Site: https://andrewphamgx.github.io
 - JavaScript
 - GitHub Pages
 
-This is a static site served from the repository root. `resume.html` redirects to `./` so existing resume links keep working.
+`resume.html` redirects to the single-page site so existing resume links keep working.
