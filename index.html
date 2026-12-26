@@ -5,6 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Learning how to make a website.">
+  <link rel="icon" href="data:,">
   <title> Andrew Portfolio </title>
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-QHPJT85QM1"></script>
@@ -17,7 +18,6 @@
   </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
     href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap"
@@ -25,37 +25,290 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 
-<body class="home">
-  <script src="script.js"></script>
-  <!-- INTRO -->
-  <div class="content-wrapper">
-    <div class="content-bg">
-      <h1> Andrew Pham </h1>
-      <h2> Software Engineer</h2>
+<body class="home portfolio">
+  <a class="skip-link" href="#about">Skip to content</a>
 
-      <!-- ABOUT ME-->
-      <section class="aboutme-item">
-      <img width="200px" height="200px" src="images/headshot.JPG" alt="Photo of Me">
-      <p class="description"> I am an aspiring software engineer with a strong interest in full-stack development and a curiosity for exploring different areas of technology. I'm eager to gain hands-on experience in the tech industry and learn new skills. I enjoy pushing myself to learn new tools and continuously grow both personally and professionally. Outside of tech, I love to travel and hanging out with friends.
-        <br>
-        <br>
-        <a class="btn" href="resume.html">Learn more about my experience  <span class="rocket">🚀</span></a> 
-      </p>
-      </section>
+  <nav class="site-nav" aria-label="Page sections">
+    <a class="nav-brand" href="#about">Andrew Pham</a>
+    <ul class="nav-links">
+      <li><a href="#about" data-nav="about">About</a></li>
+      <li><a href="#profile" data-nav="profile">Profile</a></li>
+      <li><a href="#education" data-nav="education">Education</a></li>
+      <li><a href="#experience" data-nav="experience">Experience</a></li>
+      <li><a href="#projects" data-nav="projects">Projects</a></li>
+      <li><a href="#involvement" data-nav="involvement">Involvement</a></li>
+      <li><a href="#coursework" data-nav="coursework">Coursework</a></li>
+      <li><a href="#skills" data-nav="skills">Skills</a></li>
+    </ul>
+    <a class="btn download-link" href="Resume/ResumeWeb.pdf" target="_blank" rel="noopener">Download Resume Version</a>
+  </nav>
+
+  <!-- INTRO -->
+  <header id="about" class="hero">
+    <div class="content-wrapper">
+      <div class="content-bg">
+        <h1> Andrew Pham </h1>
+        <h2> Software Engineer</h2>
+
+        <!-- ABOUT ME-->
+        <section class="aboutme-item">
+          <img width="200px" height="200px" src="images/headshot.JPG" alt="Photo of Me">
+          <p class="description"> I am an aspiring software engineer with a strong interest in full-stack development and a curiosity for exploring different areas of technology. I'm eager to gain hands-on experience in the tech industry and learn new skills. I enjoy pushing myself to learn new tools and continuously grow both personally and professionally. Outside of tech, I love to travel and hanging out with friends.
+            <br>
+            <br>
+            <a class="btn" href="#experience">Learn more about my experience  <span class="rocket">🚀</span></a>
+          </p>
+        </section>
+      </div>
     </div>
-  </div>
-    <br>
-    <!-- FOOTER INFO-->
-    <footer>
-      <p> &copy; 2026 by Andrew Pham | <a href="mailto:phama321@outlook.com"> phama321@outlook.com </a> </p>
-      <ul class="social">
-        <a href="https://www.linkedin.com/in/andrewpham23" target="_blank"><img width="40" height="35"
-            src="images/LI-In-Bug.png" alt="My Linkedin Page"></a>
-        
-         <a href="https://github.com/AndrewPhamGX" target="_blank"><img width="40" height="35" src="images/GitHub.png" alt="My Github Page"></a>
-      </ul>
-    </footer>
-  </div>
+  </header>
+
+  <main class="content-wrapper resume-main">
+    <!-- PROFILE -->
+    <section id="profile" class="resume-section">
+      <h2> Profile</h2>
+      <p> I am a software engineer with a strong interest in full-stack development and a willingness to explore various areas of software engineering. I'm eager to gain hands-on experience in the tech industry and discover where my passions truly lie, whether in web development, AI, or cloud technologies. I enjoy pushing myself to learn new tools and continuously grow both personally and professionally.
+      </p>
+    </section>
+
+    <!-- Education -->
+    <section id="education" class="resume-section">
+      <h2> Education</h2>
+
+      <section class="education-item">
+        <h3> Iowa State University - Ames, Iowa</h3>
+        <p> B.S in Software Engineering</p>
+      </section>
+
+      <section class="education-item">
+        <h3>Western Iowa Tech Community College - Sioux City, Iowa</h3>
+        <p> Dual-enrollment earning 22 credits</p>
+        <p> GPA: 4.00</p>
+      </section>
+    </section>
+
+    <!-- Experience -->
+    <section id="experience" class="resume-section">
+      <h2> Experience</h2>
+      <section class="work-item">
+        <div class="work-details">
+          <h3>Iowa State University</h3>
+          <p>Software Engineering Peer Mentor</p>
+          <p>Aug 2026 - Present | Ames, IA</p>
+        </div>
+
+        <div>
+          <ul class="work-summary">
+            <li>Provide guidance on coursework, campus resources, student success strategies, and opportunities.</li>
+            <li>Build meaningful connections with mentees, ensuring they have the support needed to succeed.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="work-item">
+        <div class="work-details">
+          <h3>Wells Enterprises</h3>
+          <p>Application Developer Intern</p>
+          <p>May 2026 - Aug 2026 | Le Mars, IA</p>
+        </div>
+
+        <div>
+          <ul class="work-summary">
+            <li> Migrated 3 legacy business applications to Oracle APEX by provisioning required database tables, updating SQL queries and logic for compatibility, and performing comprehensive testing before deploying to production.</li>
+            <li> Co-developed a package tracking app from scratch for Corporate Center, enabling package logging, pickup verification, automated email notifications, and photo documentation to reduce misplaced packages.</li>
+            <li> Replaced hard-coded application values with configurable parameter tables, allowing administrators to update system settings directly through the database without modifying application code, improving maintainability</li>
+          </ul>
+          <p><strong>Skills:</strong> Cloud Migration • Software Testing • Database Administration • Oracle SQL Developer • Software Development</p>
+        </div>
+      </section>
+
+      <section class="work-item">
+        <div class="work-details">
+          <h3>Hy-Vee</h3>
+          <p> Pay Station Clerk</p>
+          <p> Jun 2025 - Aug 2025 | Sioux City, IA</p>
+        </div>
+
+        <div>
+          <ul class="work-summary">
+            <li> Operated Aloha POS system to accurately and efficiently handle transactions for breakfast and lunch orders.</li>
+            <li> Exhibited versatility and responsiveness by quickly assisting cross-department teams during high-demand periods.</li>
+            <li> Provided excellent customer service while maintaining a clean and safe environment for both staff and customers.</li>
+            <li> Mointered and replished supplies such as cups, condiments, and utensils in both dining area and register station to ensure smooth service.</li>
+          </ul>
+          <p><strong>Skills:</strong> Team Communication • Adaptability • Active Listening</p>
+        </div>
+      </section>
+
+      <section class="work-item">
+        <div class="work-details">
+          <h3> Babysitter</h3>
+          <p>Self-Employed</p>
+          <p> Mar 2020 - Aug 2020 | Sioux City, IA </p>
+        </div>
+
+        <div>
+          <ul class="work-summary">
+            <li>Actively monitor children safety and well-being at all times</li>
+            <li>Ensure chilrden received meals and engaging play activities that were both fun and educational</li>
+            <li> Reamined patient and calemy de-escalated situation when children became restless, upset, and hungry</li>
+            <li> Adapted to challenges in a rapidly changing enviromnet during COVID-19 pandemic</li>
+          </ul>
+          <p><strong> Skills:</strong> Creativity • Patience • Childcare & Safety • Conflict Resolution </p>
+        </div>
+      </section>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="resume-section">
+      <h2> Projects </h2>
+      <div class="project-wrapper">
+        <section class="project-item">
+          <div class="project-image">
+            <img src="images/Cybot.png" alt="Cy-Serve Delivery Robot">
+          </div>
+
+          <div>
+            <section class="project-detail">
+              <h4> Cy-Serve Delivery Robot </h4>
+              <p> CPRE 2880 - Embedded System I</p>
+            </section>
+            <p>
+              Worked in a team of five to develop a food-delivery robot using a Roomba platform and a Tiva TM4C123 microcontroller. Implemented a manual control system in C that translated keyboard inputs from a PC-based GUI into real-time motor commands for robot movement.
+            </p>
+            <p>
+              Integrated and calibrated IR and PING sensors to measure object distance and width. Sensor data was transmitted back to the GUI via UART, providing live feedback for navigation and obstacle awareness within a makeshift lab environment defined by the teaching assistant.
+            </p>
+            <p>
+              Collaborated with teammates to debug compilation and hardware integration issues, and successfully navigated the robot to three designated table locations during the demonstration.
+            </p>
+          </div>
+        </section>
+      </div>
+      <div class="project-wrapper">
+        <section class="project-item">
+          <div class="project-image">
+            <img src="images/RecipeRUs.jpg" alt="RecipesRUs">
+          </div>
+
+          <div>
+            <section class="project-detail">
+              <h4> RecipesRUs </h4>
+              <p> SE 3090 - Software Development Practices </p>
+            </section>
+            <p>
+              Collaborated in a team of 4 to develop a mobile recipe application
+              that allows users to discover recipes through a swipe-based interface
+              similar to Tinder. Users can search recipes, like or dislike dishes,
+              and save favorites to a personalized cookbook.
+            </p>
+            <p>
+              Built using Java in Android Studio and IntelliJ IDEA with a MySQL-backed API
+              to manage recipe data and user interactions. Integrated frontend and backend
+              communication through RESTful endpoints.
+            </p>
+            <p>
+              Applied Agile software development practices including sprint planning,
+              Git collaboration, CI/CD concepts, API testing, and weekly team meetings with TAs to track progress and future features.
+            </p>
+
+            <p><strong> Tech Stack:</strong> Java, Android Studio, IntelliJ IDEA, REST APIs, Git </p>
+
+            <a class="demo-link" href="https://www.youtube.com/watch?v=su215JlKw9s&list=PL6BdlkdKLEB8B_6QZay34ZEc93568lRvV&index=36" target="_blank" rel="noopener">
+              View Demo
+            </a>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- Involvement -->
+    <section id="involvement" class="resume-section">
+      <h2> Involvement </h2>
+      <div class="involvement-wrapper">
+        <section class="involvement-item">
+          <div class="involvement-logo">
+            <img src="images/VSA.webp" alt="VSA logo">
+          </div>
+          <div>
+            <section class="involvement-detail">
+              <h4> Event Manager - Vietnamese Student Association (VSA) </h4>
+              <p> Aug 2025 - May 2026 | Ames, IA</p>
+            </section>
+            <ul class="involvement-summary">
+              <li>Collaborate with board members to organize General Body Meetings (GBMs) and cultural events.</li>
+              <li>Communicate with fellow board members during Executive Board Meetings (EBMs) to coordinate activities and responsibilities.</li>
+              <li>Foster a welcoming and inclusive community by building meaningful connections with members.</li>
+              <li>Strengthened communication and teamwork skills through active participation in planning and execution of events.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="involvement-item">
+          <div class="involvement-logo">
+            <img src="images/North Stars Starfest .png" alt="Starfest">
+          </div>
+          <div>
+            <section class="involvement-detail">
+              <h4>Concession Stand Volunteer - North High School</h4>
+              <p>Sep 2022 | Sioux City, IA </p>
+            </section>
+            <ul class="involvement-summary">
+              <li> Volunteered at a large community event, serving food quickly to a high volume of customers with a positive attitude. </li>
+              <li> Managed food preparation and restocking to ensure readiness during peak times.</li>
+              <li> Collaborated with volunteers in a fast-paced setting, strengthening communication and problem-solving skills.</li>
+              <li> Developed the ability to perform under pressure while maintaining customer satisfaction and teamwork.</li>
+            </ul>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- Relevant Coursework -->
+    <section id="coursework" class="resume-section">
+      <h2> Relevant Coursework </h2>
+      <div class="classes">
+        <span> Objected Oriented Programming</span>
+        <span> Digital Logic Design</span>
+        <span> Linux Operating System Essentials</span>
+        <span> Data Structure and Algorithm </span>
+        <span> Embedded Systems</span>
+        <span> Software Development Practices</span>
+        <span> Construction of User Interfaces</span>
+        <span> Computer Architecture</span>
+      </div>
+    </section>
+
+    <!-- Qualifications -->
+    <section id="skills" class="resume-section">
+      <h2> Qualifications</h2>
+      <p>
+        <strong>Languages </strong>Python, C, Java, JavaScript, SQL, HTML/CSS
+      </p>
+      <p>
+        <strong>Frameworks & Libraries: </strong>React.js, Node.js, Express.js Bootstrap
+      </p>
+      <p>
+        <strong>Tools and Technologies: </strong>Git/Github, Android Studio, Docker, Intellj IDEA, MySQL, VS Code, SQL Developer, Oracle APEX
+      </p>
+    </section>
+  </main>
+
+  <!-- FOOTER INFO-->
+  <footer>
+    <p> &copy; 2026 by Andrew Pham | <a href="mailto:phama321@outlook.com"> phama321@outlook.com </a> </p>
+    <ul class="social">
+      <a href="https://www.linkedin.com/in/andrewpham23" target="_blank" rel="noopener"><img width="40" height="35"
+          src="images/LI-In-Bug.png" alt="My Linkedin Page"></a>
+
+      <a href="https://github.com/AndrewPhamGX" target="_blank" rel="noopener"><img width="40" height="35" src="images/GitHub.png" alt="My Github Page"></a>
+    </ul>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollToPlugin.min.js" defer></script>
+  <script src="script.js" defer></script>
 </body>
 
 </html>
